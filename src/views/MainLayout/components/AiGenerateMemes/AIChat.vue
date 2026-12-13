@@ -34,7 +34,7 @@
       <header class="chat-header">
         <div class="header-left">
           <h3>{{ currentTitle || '63136 冬瓜强 AI 造梗与站内 Agent' }}</h3>
-          <span class="model-badge">Spring AI Agent · 已接入63136站内工具</span>
+          <span class="model-badge">AgentScope Agent · 已接入63136站内工具</span>
         </div>
         <div class="header-right">
           <span class="header-stat-pill" @click="quickPrompt('帮我执行今日签到领梗币，再随机抽3条63136烂梗乐呵一下', 'chat')">
