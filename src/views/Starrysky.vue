@@ -17,7 +17,7 @@
             </div>
         </div>
     </div>
-    <div class="draggable chat-room-draggable" :style="{ left: `${chatX}vw`, top: `${chatY}px` }"
+    <div v-if="responsiveReady && !isMobile" class="draggable chat-room-draggable" :style="{ left: `${chatX}vw`, top: `${chatY}px` }"
         @mousedown="startDrag($event, 'chat')" v-show="isChatVisible">
         <ChatRoom></ChatRoom>
         <el-button class="close-button" @click="closeChat" type="primary">
@@ -52,7 +52,10 @@ import audioPlay from '@/components/audioPlayer.vue';
 import AnnualHotList from '@/components/AnnualHotList.vue';
 import { onMounted, ref, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
+import { useIsMobile } from '@/composables/useIsMobile';
 const route = useRoute();
+const isMobile = useIsMobile();
+const responsiveReady = ref(false);
 // 用于存储元素X和Y位置的响应性引用
 const chatX = ref(85);
 const chatY = ref(110);
@@ -124,6 +127,7 @@ let starsRef = ref(null);
 const starsCount = 200; //星星数量
 const distance = 700; //间距
 onMounted(() => {
+    responsiveReady.value = true;
     let starNodes = Array.from(starsRef.value.children);
     starNodes.forEach((item) => {
         let speed = 0.2 + Math.random() * 1;
@@ -297,6 +301,10 @@ const closeVideo = () => {
         cursor: Move;
         /* 设置鼠标样式为可移动状态 */
         z-index: 1000;
+    }
+
+    .chat-room-draggable {
+        margin-top: -30px;
     }
 
 }

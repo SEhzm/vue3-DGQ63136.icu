@@ -113,7 +113,7 @@
             </div>
             <el-backtop :right="50" :bottom="50" />
         </div>
-        <ChatRoom class="ChatRoom card"></ChatRoom>
+
         <div class="card sixth-card">
             友情链接 <a href="https://sb6657.cn" target="_blank">sb6657.cn</a>&nbsp;&nbsp;&nbsp;
             <a href="https://dgq63136.cn/#/Starrysky" target="_blank">星空背景</a>&nbsp;&nbsp;&nbsp;
@@ -132,7 +132,7 @@ import { throttle } from '@/utils/throttle';
 import { copyToClipboard, copySuccess, limitedCopy, limitedLike } from '@/utils/clipboard';
 import { likeCountPlus1 } from '@/apis/setMeme';
 import flipNum from '@/components/flip-num.vue';
-import ChatRoom from '@/components/ChatRoom.vue';
+
 import HomeIntro from '@/components/home/homeIntro.vue';
 import DidYouKnow from '@/components/home/didYouKnow.vue';
 import RandomMeme from '@/components/home/random-meme.vue';
@@ -385,12 +385,6 @@ async function copyMeme_countPlus1(meme) {
     }
 }
 
-@media (min-width: 601px) {
-    .ChatRoom {
-        display: none;
-    }
-}
-
 @media(max-width :600px) {
     .boomouder {
         height: 150px;
@@ -404,9 +398,6 @@ async function copyMeme_countPlus1(meme) {
     }
     .home {
         width: 100%;
-    }
-    .ChatRoom {
-        margin: 10px 0;
     }
 }
 </style>

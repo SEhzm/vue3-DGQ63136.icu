@@ -2,7 +2,7 @@
     <div class="floating-sidebar">
         <HomeWordCloudPanel v-if="showHomeWordCloud" class="home-right-word-cloud" />
 
-        <div class="draggable chat-room-draggable" :style="{ left: `${chatX}vw`, top: `${chatY}px` }" @mousedown="startDrag" v-show="isChatVisible">
+        <div v-if="responsiveReady && !isMobile" class="draggable chat-room-draggable" :style="{ left: `${chatX}vw`, top: `${chatY}px` }" @mousedown="startDrag" v-show="isChatVisible">
             <ChatRoom />
             <el-button class="close-button" @click="closeChat" type="primary">
                 <svg t="1725098483582" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4538" width="16" height="16">
@@ -222,6 +222,10 @@ onBeforeUnmount(() => {
     position: fixed;
     cursor: Move;
     z-index: 100;
+}
+
+.chat-room-draggable {
+    margin-top: -30px;
 }
 
 .official-group-button {
