@@ -1,6 +1,6 @@
 {
     "name": "dgq63136.cn",
-    "version": "1.2.0+20261012",
+    "version": "1.2.1+20261214",
     "private": true,
     "scripts": {
         "dev": "vite --host 0.0.0.0",

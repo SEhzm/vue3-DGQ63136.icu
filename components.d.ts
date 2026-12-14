@@ -76,6 +76,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     SearchDialog: typeof import('./src/components/search-dialog.vue')['default']
     SearchDialogHost: typeof import('./src/components/search-dialog-host.vue')['default']
+    SiteOnlineCount: typeof import('./src/components/SiteOnlineCount.vue')['default']
     SubmissionDialog: typeof import('./src/components/submission-dialog.vue')['default']
     TagSelector: typeof import('./src/components/tag-selector.vue')['default']
     ThemeDropdown: typeof import('./src/components/ThemeDropdown.vue')['default']
