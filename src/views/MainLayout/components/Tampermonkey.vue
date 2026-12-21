@@ -100,15 +100,15 @@
                 <h2>更新历史</h2>
                 <p>按插件和网站可见版本整理，方便判断要不要更新。</p>
             </div>
-            <div class="history-list">
-                <article v-for="item in updateHistory" :key="item.version" class="history-item">
-                    <div class="history-meta">
-                        <strong>版本号：{{ item.version }}</strong>
-                        <span>更新时间：{{ item.updatedAt }}</span>
+            <div class="history-timeline">
+                <article v-for="item in updateHistory" :key="item.version" class="history-timeline-item">
+                    <div class="history-timeline-date">更新时间：{{ item.updatedAt }}</div>
+                    <div class="history-timeline-body">
+                        <h3>版本号：{{ item.version }}</h3>
+                        <ul>
+                            <li v-for="change in item.changes" :key="change">{{ change }}</li>
+                        </ul>
                     </div>
-                    <ul class="history-changes">
-                        <li v-for="change in item.changes" :key="change">{{ change }}</li>
-                    </ul>
                 </article>
             </div>
         </section>
@@ -853,45 +853,67 @@ h3 {
     line-height: 1.55;
 }
 
-.history-list {
-    display: grid;
+.history-timeline {
+    position: relative;
     margin-top: 16px;
+    padding-left: 18px;
 }
 
-.history-item {
+.history-timeline::before {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    width: 2px;
+    background: #d7e5f2;
+    content: '';
+}
+
+.history-timeline-item {
+    position: relative;
     display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
-    gap: 18px;
-    border-top: 1px solid #dfe5eb;
-    padding: 14px 0;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 14px;
+    padding: 0 0 22px;
 }
 
-.history-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.history-timeline-item::before {
+    position: absolute;
+    top: 7px;
+    left: 1px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #4f9bd3;
+    border-radius: 50%;
+    background: #fff;
+    content: '';
+    z-index: 1;
 }
 
-.history-meta strong {
-    color: #1264ae;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.history-meta span {
+.history-timeline-date {
+    padding-top: 4px;
     color: #707780;
     font-size: 13px;
 }
 
-.history-changes {
+.history-timeline-body {
+    border: 1px solid #e1e8ef;
+    border-radius: 4px;
+    background: #fbfcfe;
+    padding: 12px 16px;
+}
+
+.history-timeline-body h3 {
+    margin: 0 0 8px;
+    color: #1264ae;
+    font-size: 16px;
+}
+
+.history-timeline-body ul {
     margin: 0;
     padding-left: 18px;
     color: #333;
     line-height: 1.7;
-}
-
-.history-changes li {
-    padding-left: 2px;
 }
 
 @media (max-width: 600px) {
@@ -900,8 +922,19 @@ h3 {
     .permission-guide,
     .switch-list,
     .steps,
-    .history-item {
+    .history-timeline-item {
         grid-template-columns: 1fr;
+        gap: 4px;
+        padding-left: 0;
+    }
+
+    .history-timeline-date {
+        padding-left: 0;
+    }
+
+    .history-timeline::before,
+    .history-timeline-item::before {
+        display: none;
     }
 
     h1 {
