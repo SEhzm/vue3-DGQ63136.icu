@@ -1404,6 +1404,10 @@ html.dark .permission-checks {
     font-size: 13px;
 }
 
+.history-meta .platform-tag {
+    color: #ffffff;
+}
+
 .history-item ul {
     margin: 0;
     padding-left: 18px;
