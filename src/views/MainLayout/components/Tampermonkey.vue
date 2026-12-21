@@ -119,6 +119,7 @@
 <script setup>
 import { ref } from 'vue';
 
+// Keep the deployed install-page bundle cache-busted after a rollback.
 const INSTALL_GATE_STORAGE_KEY = 'DGQ63136_INSTALL_PAGE_UNLOCKED_V1';
 const INSTALL_GATE_ANSWER = '70';
 const installUnlocked = ref(sessionStorage.getItem(INSTALL_GATE_STORAGE_KEY) === '1');
