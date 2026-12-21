@@ -1,5 +1,26 @@
 <template>
     <div class="install-page">
+        <section v-if="!installUnlocked" class="card install-gate">
+            <p class="eyebrow">63136 弹幕插件</p>
+            <h1>一键安装插件</h1>
+            <p class="gate-desc">输入正确答案后继续访问安装教程、安装按钮和更新历史。</p>
+            <form class="gate-form" @submit.prevent="unlockInstallPage">
+                <label for="install-gate-answer">冬瓜强意难平的数字</label>
+                <div class="gate-input-row">
+                    <input
+                        id="install-gate-answer"
+                        v-model.trim="installGateAnswer"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        placeholder="请输入答案"
+                    />
+                    <button type="submit">进入</button>
+                </div>
+                <p v-if="installGateError" class="gate-error">{{ installGateError }}</p>
+            </form>
+        </section>
+
+        <template v-else>
         <section class="card install-hero">
             <div>
                 <p class="eyebrow">63136 弹幕插件</p>
@@ -91,16 +112,34 @@
                 </article>
             </div>
         </section>
+        </template>
     </div>
 </template>
 
 <script setup>
-const currentPluginVersion = 'V0.2.8';
-const currentPluginUpdatedAt = '2026-08-14 15:57';
-const userscriptInstallUrl = '/dgq63136.user.js';
+import { ref } from 'vue';
+
+const INSTALL_GATE_STORAGE_KEY = 'DGQ63136_INSTALL_PAGE_UNLOCKED_V1';
+const INSTALL_GATE_ANSWER = '70';
+const installUnlocked = ref(sessionStorage.getItem(INSTALL_GATE_STORAGE_KEY) === '1');
+const installGateAnswer = ref('');
+const installGateError = ref('');
+const currentPluginVersion = 'V0.2.43';
+const currentPluginUpdatedAt = '2026-12-21 00:00';
+const userscriptInstallUrl = '/install-files/dgq63136/9b7e2d0a6c4f91d3/dgq63136.user.js?v=2026122101';
 const tampermonkeyUrl = 'https://www.tampermonkey.net/';
 const greasyForkUrl =
     'https://greasyfork.org/zh-CN/scripts/511991-dgq63136-cn%E6%96%97%E9%B1%BC%E5%86%AC%E7%93%9C%E5%BC%BA%E7%83%82%E6%A2%97%E6%94%B6%E9%9B%86';
+
+const unlockInstallPage = () => {
+    if (installGateAnswer.value === INSTALL_GATE_ANSWER) {
+        sessionStorage.setItem(INSTALL_GATE_STORAGE_KEY, '1');
+        installUnlocked.value = true;
+        installGateError.value = '';
+        return;
+    }
+    installGateError.value = '答案不对，再想想。';
+};
 
 const installSteps = [
     {
@@ -166,6 +205,66 @@ const permissionChecks = [
 ];
 
 const updateHistory = [
+    {
+        version: 'V0.2.43',
+        updatedAt: '2026-12-21 00:00',
+        changes: ['优化弹幕复读内容识别，避免带入身份信息。'],
+    },
+    {
+        version: 'V0.2.18',
+        updatedAt: '2026-08-17 19:22',
+        changes: [
+            '优化播放器区域提示显示体验。',
+            '@呆物麋羊',
+        ],
+    },
+    {
+        version: 'V0.2.17',
+        updatedAt: '2026-08-17 19:13',
+        changes: [
+            '新增播放器同步时间入口。',
+            '@呆物麋羊',
+        ],
+    },
+    {
+        version: 'V0.2.16',
+        updatedAt: '2026-08-15 21:29',
+        changes: [
+            '优化弹幕操作入口的稳定性。',
+            '@呆物麋羊',
+        ],
+    },
+    {
+        version: 'V0.2.11',
+        updatedAt: '2026-08-14 23:40',
+        changes: [
+            '点击“审”时不再强制要求斗鱼页面必须暴露 UID。',
+            '没有 UID 但能识别昵称、弹幕和房间号时，仍会上报给房管管理器，由服务器匹配真实弹幕后再决定是否进入待审。',
+            '多候选或未匹配不会自动禁言。',
+            'Greasy Fork 技术 @version 更新为 2026.08.15.03。',
+            '@呆物麋羊',
+        ],
+    },
+    {
+        version: 'V0.2.10',
+        updatedAt: '2026-08-14 22:50',
+        changes: [
+            '弹幕审按钮继续扩大 UID 识别范围，优先从祖先节点和更多 data 属性里找用户标识。',
+            '如果当前弹幕 DOM 真的没暴露 UID，仍会保留原提示，避免误审。',
+            'Greasy Fork 技术 @version 更新为 2026.08.14.03。',
+            '@呆物麋羊',
+        ],
+    },
+    {
+        version: 'V0.2.9',
+        updatedAt: '2026-08-14 22:20',
+        changes: [
+            '弹幕列表和详情浮层的“投 / +1 / 审”改为更早挂载，减少第一次点击没反应的问题。',
+            '打开详情浮层时立即补齐按钮，不再等定时扫描。',
+            'Greasy Fork 技术 @version 更新为 2026.08.14.02。',
+            '@呆物麋羊',
+        ],
+    },
     {
         version: 'V0.2.8',
         updatedAt: '2026-08-14 15:57',
@@ -431,6 +530,67 @@ const updateHistory = [
 .install-page {
     display: grid;
     gap: 14px;
+}
+
+.install-gate {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 420px;
+    text-align: center;
+}
+
+.gate-desc {
+    margin-top: 10px;
+    color: #555;
+    font-size: 15px;
+}
+
+.gate-form {
+    display: grid;
+    gap: 10px;
+    width: min(420px, 100%);
+    margin-top: 22px;
+}
+
+.gate-form label {
+    color: #222;
+    font-weight: 700;
+}
+
+.gate-input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 10px;
+}
+
+.gate-input-row input {
+    min-height: 42px;
+    border: 1px solid #cfd8e3;
+    border-radius: 5px;
+    padding: 0 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+.gate-input-row input:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+.gate-input-row button {
+    min-height: 42px;
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    background: #1976d2;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gate-error {
+    color: #d93025;
+    font-size: 13px;
 }
 
 
