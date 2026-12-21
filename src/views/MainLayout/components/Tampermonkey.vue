@@ -1377,9 +1377,7 @@ html.dark .permission-checks {
 }
 
 .history-item {
-    display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
-    gap: 14px;
+    display: block;
     padding: 12px 14px;
     border: 1px solid #e2e8f0;
     border-left: 4px solid #1976d2;
@@ -1389,8 +1387,10 @@ html.dark .permission-checks {
 
 .history-meta {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
 }
 
 .history-meta strong {
