@@ -97,8 +97,8 @@
 
         <section class="card history-card">
             <div class="section-heading">
-                <h2>更新历史</h2>
-                <p>按插件和网站可见版本整理，方便判断要不要更新。</p>
+                <h2>63136 斗鱼插件更新历史</h2>
+                <p>按斗鱼插件版本整理，包含更新时间、版本号和本次更新内容。</p>
             </div>
             <div class="history-timeline">
                 <article v-for="item in updateHistory" :key="item.version" class="history-timeline-item">
@@ -208,7 +208,10 @@ const updateHistory = [
     {
         version: 'V0.2.43',
         updatedAt: '2026-12-21 00:00',
-        changes: ['优化弹幕复读内容识别，避免带入身份信息。'],
+        changes: [
+            '优化弹幕复读内容识别，避免带入身份信息。',
+            '@呆物麋羊',
+        ],
     },
     {
         version: 'V0.2.18',
