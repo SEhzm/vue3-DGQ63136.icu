@@ -106,7 +106,7 @@
                         <strong>版本号：{{ item.version }}</strong>
                         <span>更新时间：{{ item.updatedAt }}</span>
                     </div>
-                    <ul>
+                    <ul class="history-changes">
                         <li v-for="change in item.changes" :key="change">{{ change }}</li>
                     </ul>
                 </article>
@@ -855,39 +855,43 @@ h3 {
 
 .history-list {
     display: grid;
-    gap: 10px;
-    margin-top: 12px;
+    margin-top: 16px;
 }
 
 .history-item {
     display: grid;
     grid-template-columns: 210px minmax(0, 1fr);
-    gap: 14px;
-    border-top: 1px solid #edf0f2;
-    padding-top: 12px;
+    gap: 18px;
+    border-top: 1px solid #dfe5eb;
+    padding: 14px 0;
 }
 
 .history-meta {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
 }
 
 .history-meta strong {
-    color: #125ea8;
-    font-size: 15px;
+    color: #1264ae;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .history-meta span {
-    color: #777;
+    color: #707780;
     font-size: 13px;
 }
 
-.history-item ul {
+.history-changes {
     margin: 0;
     padding-left: 18px;
     color: #333;
-    line-height: 1.65;
+    line-height: 1.7;
+}
+
+.history-changes li {
+    padding-left: 2px;
 }
 
 @media (max-width: 600px) {
