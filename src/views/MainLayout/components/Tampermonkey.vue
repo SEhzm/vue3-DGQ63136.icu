@@ -1380,8 +1380,11 @@ html.dark .permission-checks {
     display: grid;
     grid-template-columns: 210px minmax(0, 1fr);
     gap: 14px;
-    border-top: 1px solid #edf0f2;
-    padding-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    background: #f8fafc;
 }
 
 .history-meta {
