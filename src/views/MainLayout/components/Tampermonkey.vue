@@ -178,6 +178,7 @@
             <div class="history-list">
                 <article v-for="item in updateHistory" :key="item.version" class="history-item">
                     <div class="history-meta">
+                        <span class="platform-tag douyu-platform-tag">🦈 斗鱼「厕纸」版</span>
                         <strong>版本号：{{ item.version }}</strong>
                         <span>更新时间：{{ item.updatedAt }}</span>
                     </div>
