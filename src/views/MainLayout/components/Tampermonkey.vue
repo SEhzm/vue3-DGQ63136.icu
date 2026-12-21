@@ -193,7 +193,7 @@
 
 <script setup>
 const currentPluginVersion = 'V0.2.43';
-const currentPluginUpdatedAt = '2026-12-21 00:00';
+const currentPluginUpdatedAt = '2026-12-21 17:55';
 const userscriptInstallUrl = '/install-files/dgq63136/9b7e2d0a6c4f91d3/dgq63136.user.js?v=2026122101';
 const douyinPluginVersion = 'v2026.11.11.01';
 const douyinPluginUpdatedAt = '2026-11-11';
@@ -268,7 +268,7 @@ const permissionChecks = [
 const updateHistory = [
     {
         date: '2026-12-21',
-        updatedAt: '2026-12-21 00:00',
+        updatedAt: '2026-12-21 17:55',
         version: 'V0.2.43',
         changes: [
             '优化弹幕复读内容识别，避免带入身份信息。',
